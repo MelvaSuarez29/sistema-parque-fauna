@@ -3,8 +3,8 @@ package modelo;
 public abstract class Invertebrado extends Animal {
     private String tipoExoesqueleto;
 
-    public Invertebrado(int id, String nombre, int edad, double peso, int energia, String habitat, int cantidadAlimentos, String tipoExoesqueleto) {
-        super(id, nombre, edad, peso, energia, habitat, cantidadAlimentos);
+    public Invertebrado(int id, String nombre, int edad, double peso, int energia, String habitat, String tipoExoesqueleto) {
+        super(id, nombre, edad, peso, energia, habitat);
         setTipoExoesqueleto(tipoExoesqueleto);
     }
 
