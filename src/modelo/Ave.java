@@ -1,26 +1,26 @@
 package modelo;
 
-public abstract class Ave extends Animal{
+public abstract class Ave extends Animal {
     private double envergaduraAlas;
 
-    public Ave(int id, String nombre, int edad, double peso, int energia, String habitat, int cantidadAlimentos, double envergaduraAlas) {
-        super(id, nombre, edad, peso, energia, habitat, cantidadAlimentos);
-        setCantidadAlimentos(cantidadAlimentos);
+    public Ave(int id, String nombre, int edad, double peso, int energia, String habitat, double envergaduraAlas) {
+        super(id, nombre, edad, peso, energia, habitat);
+        setEnvergaduraAlas(envergaduraAlas);
     }
 
-    public double getEnvergaduraAlas() {return envergaduraAlas;}
+    public double getEnvergaduraAlas() {
+        return envergaduraAlas;
+    }
 
     public void setEnvergaduraAlas(double envergaduraAlas) {
-        if (envergaduraAlas <= 0){
-            throw new IllegalArgumentException("Envergadura alas debe ser mayor a cero");
-        }
+        if (envergaduraAlas <= 0)
+            throw new IllegalArgumentException("La envergadura de alas debe ser positiva.");
         this.envergaduraAlas = envergaduraAlas;
     }
 
     @Override
-    public void mostrarInformación() {
-        super.mostrarInformación();
-        System.out.println("Envergadura alas: " + getEnvergaduraAlas());
+    public void mostrarInformacion() {
+        super.mostrarInformacion();
+        System.out.println("Envergadura de alas: " + envergaduraAlas);
     }
-
 }

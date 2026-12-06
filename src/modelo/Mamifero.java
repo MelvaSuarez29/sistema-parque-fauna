@@ -3,8 +3,8 @@ package modelo;
 public abstract class Mamifero extends Animal {
     private String tipoPelaje;
 
-    public Mamifero(int id, String nombre, int edad, double peso, int energia, String habitat, int cantidadAlimentos, String tipoPelaje) {
-        super(id, nombre, edad, peso, energia, habitat, cantidadAlimentos);
+    public Mamifero(int id, String nombre, int edad, double peso, int energia, String habitat, String tipoPelaje) {
+        super(id, nombre, edad, peso, energia, habitat);
         setTipoPelaje(tipoPelaje);
     }
 
@@ -18,8 +18,8 @@ public abstract class Mamifero extends Animal {
     }
 
     @Override
-    public void mostrarInformación() {
-        super.mostrarInformación();
+    public void mostrarInformacion() {
+        super.mostrarInformacion();
         System.out.println("Tipo de pelaje: " + getTipoPelaje());
     }
 }

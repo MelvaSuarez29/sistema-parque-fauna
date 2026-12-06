@@ -18,8 +18,8 @@ public abstract class Pez extends Animal{
     }
 
     @Override
-    public void mostrarInformación() {
-        super.mostrarInformación();
+    public void mostrarInformacion() {
+        super.mostrarInformacion();
         System.out.println("Tipo de agua: " + getTipoAgua());
     }
 }

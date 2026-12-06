@@ -128,10 +128,11 @@ parqueFauna/
 ## 4. Diagrama UML
 
 > El diagrama incluye clases abstractas, clases concretas, interfaces y sus relaciones (herencia, implementación y asociación con `ParqueFauna`).  
-> También se incluye la versión en imagen: [`diagramas/Diagrama_parque_fauna.png`](diagramas/Diagrama_parque_fauna.png)  
+> También se incluye la versión en imagen:
 > [Diagrama UML del parque de fauna](diagramas/Diagrama_parque_fauna.png)
 
-> **Leyenda:** `<|--` herencia (`extends`) · `..|>` implementación (`implements`) · `o--` agregación · `-->` uso · `*` método abstracto · `-` privado · `+` público.
+**Leyenda:**   
+<|--` herencia (`extends`) · `..|>` implementación (`implements`) · `o--` agregación · `-->` uso · `*` método abstracto · `-` privado · `+` público.
 
 ```mermaid
 classDiagram
@@ -664,7 +665,7 @@ Cada animal implementa **únicamente** las interfaces de sus capacidades habitua
 | 27 | Pulpo | Fase 4 |
 
 ## 6. Matriz de capacidades  
-La matriz completa se conserva en [documentacion/matriz_capacidades.csv](documentacion/matriz_capacidades.csv)
+> La matriz completa se conserva en [documentacion/matriz_capacidades.csv](documentacion/matriz_capacidades.csv)
 ## 7. Reglas de negocio
 
 ### 7.1 Efecto de las actividades sobre la energía
@@ -788,6 +789,15 @@ El detalle completo (entradas, salidas y evidencias) está en [`documentacion/pr
 ---
 
 ## 12. Preguntas de análisis
+
+1. ¿Qué ventajas proporciona la herencia multinivel?
+2. ¿Por qué las capacidades son interfaces?
+3. ¿Qué diferencia existe entre `extends` e `implements`?
+4. ¿Por qué un animal puede pertenecer a varias colecciones?
+5. ¿Qué ventaja proporciona el retorno covariante?
+6. ¿Por qué usar `instanceof` antes de un casting?
+7. ¿Qué ventajas ofrece `HashMap` frente a `ArrayList` al buscar por ID?
+8. ¿Cómo incorporar una nueva especie sin modificar las clases existentes?
 
 
 > ***Autora:** Melva Suarez*  

@@ -5,7 +5,7 @@ public abstract class Invertebrado extends Animal {
 
     public Invertebrado(int id, String nombre, int edad, double peso, int energia, String habitat, int cantidadAlimentos, String tipoExoesqueleto) {
         super(id, nombre, edad, peso, energia, habitat, cantidadAlimentos);
-        this.tipoExoesqueleto = tipoExoesqueleto;
+        setTipoExoesqueleto(tipoExoesqueleto);
     }
 
     public String getTipoExoesqueleto() {return tipoExoesqueleto;}
@@ -18,8 +18,8 @@ public abstract class Invertebrado extends Animal {
     }
 
     @Override
-    public void mostrarInformación() {
-        super.mostrarInformación();
+    public void mostrarInformacion() {
+        super.mostrarInformacion();
         System.out.println("Tipo exoesqueleto: " + tipoExoesqueleto);
     }
 }

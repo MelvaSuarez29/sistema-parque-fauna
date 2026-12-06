@@ -9,7 +9,7 @@ public abstract class Animal {
     private String habitat;
     private int cantidadAlimentos;
 
-    public Animal(int id, String nombre, int edad, double peso, int energia, String habitat, int cantidadAlimentos) {
+    public Animal(int id, String nombre, int edad, double peso, int energia, String habitat) {
         setId(id);
         setNombre(nombre);
         setEdad(edad);
@@ -38,7 +38,7 @@ public abstract class Animal {
     }
 
     public void setEdad(int edad) {
-        if(edad <= 0){throw new IllegalArgumentException("El edad debe ser mayor que cero");}
+        if(edad < 0){throw new IllegalArgumentException("La edad no puede ser negativa");}
         this.edad = edad;
     }
 
@@ -78,7 +78,9 @@ public abstract class Animal {
         return "Desconocido";
     }
 
-    public void descansar(){setCantidadAlimentos(energia + 10);}
+    public void descansar(){
+        setEnergia(energia + 10);
+    }
 
     public void descansar(int minutos){
         if(minutos < 0){
@@ -99,6 +101,7 @@ public abstract class Animal {
         setEnergia(energia + 5 * cantidad);
         cantidadAlimentos++;
     }
+
     protected boolean consumirEnergia(int consumo) {
         if (energia < consumo) {
             System.out.println(nombre + " : energía insuficiente.");
@@ -108,7 +111,8 @@ public abstract class Animal {
         setEnergia(energia - consumo);
         return true;
     }
-    public void mostrarInformación(){
+
+    public void mostrarInformacion(){
         System.out.println("                   ANIMAL               ");
         System.out.println("ID: " + id);
         System.out.println("Tipo: " + obtenerTipoAnimal());
