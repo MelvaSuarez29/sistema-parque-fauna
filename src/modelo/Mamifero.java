@@ -1,4 +1,25 @@
 package modelo;
 
-public class Mamifero {
+public abstract class Mamifero extends Animal {
+    private String tipoPelaje;
+
+    public Mamifero(int id, String nombre, int edad, double peso, int energia, String habitat, int cantidadAlimentos, String tipoPelaje) {
+        super(id, nombre, edad, peso, energia, habitat, cantidadAlimentos);
+        setTipoPelaje(tipoPelaje);
+    }
+
+    public String getTipoPelaje() {return tipoPelaje;}
+
+    public void setTipoPelaje(String tipoPelaje) {
+        if(tipoPelaje == null || tipoPelaje.trim().isEmpty()) {
+            throw new IllegalArgumentException("El tipo de pelaje no puede estar vacio");
+        }
+        this.tipoPelaje = tipoPelaje.trim();
+    }
+
+    @Override
+    public void mostrarInformación() {
+        super.mostrarInformación();
+        System.out.println("Tipo de pelaje: " + getTipoPelaje());
+    }
 }

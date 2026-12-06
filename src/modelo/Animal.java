@@ -1,7 +1,5 @@
 package modelo;
 
-import jdk.jfr.Percentage;
-
 public abstract class Animal {
     private int id;
     private String nombre;
