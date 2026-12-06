@@ -9,78 +9,161 @@
 > **Lenguaje:** Java (JDK 21 o superior · probado en JDK 21)
 
 ---
-## Descripción
-Aplicación Java de consola que administra animales de un parque, aplicando
-encapsulamiento, herencia multinivel, clases abstractas, interfaces múltiples,
-polimorfismo, casting, `instanceof`, `ArrayList`, `HashMap` y paquetes.
-Incluye **27 clases concretas**, **6 interfaces**, **6 clases abstractas** y un
-menú interactivo con 15 operaciones.
 
+## Tabla de contenido
+
+1. [Descripción](#1-descripción)
+2. [Objetivos](#2-objetivos)
+3. [Estructura del proyecto](#3-estructura-del-proyecto)
+4. [Diagrama UML](#4-diagrama-uml)
+5. [Diseño del modelo](#5-diseño-del-modelo)
+6. [Matriz de capacidades](#6-matriz-de-capacidades)
+7. [Reglas de negocio](#7-reglas-de-negocio)
+8. [Compilación](#8-compilación)
+9. [Ejecución](#9-ejecución)
+10. [Menú interactivo](#10-menú-interactivo)
+11. [Pruebas de funcionamiento](#11-pruebas-de-funcionamiento)
+12. [Preguntas de análisis](#12-preguntas-de-análisis)
+13. [Aportes de cada integrante](#13-aportes-de-cada-integrante)
+14. [Conclusiones](#14-conclusiones)
+
+---
+
+## 1. Descripción
+
+**ParqueFauna** es una aplicación de consola desarrollada en Java que permite a un parque de fauna **registrar, consultar, clasificar y administrar** sus animales, controlar su **energía y alimentación**, ejecutar **actividades** (volar, nadar, caminar, trepar, correr y bucear) y generar **estadísticas** actualizadas.
+
+El proyecto amplía el trabajo realizado en clase y aplica los siguientes conceptos de la Programación Orientada a Objetos:
+
+- Clases y objetos, encapsulamiento y constructores.
+- Sobrecarga y sobrescritura de métodos.
+- Herencia simple y multinivel.
+- Clases abstractas y retorno covariante.
+- Interfaces múltiples.
+- Polimorfismo, casting explícito e `instanceof`.
+- Colecciones `ArrayList` y `HashMap`.
+- Organización en paquetes.
+
+> No utiliza interfaz gráfica, base de datos ni bibliotecas externas.
+
+## 2. Objetivos
+
+**General:** ampliar el proyecto de clase para construir un sistema de gestión de fauna aplicando los pilares de la POO.
+
+**Específicos:**
+
+- Modelar una jerarquía de animales con herencia multinivel (`Animal` → clase intermedia → clase concreta).
+- Representar las capacidades de cada especie mediante seis interfaces.
+- Administrar los animales con colecciones que se mantienen sincronizadas.
+- Implementar un menú interactivo con validaciones y reglas de negocio.
+- Documentar el diseño (UML), las pruebas y las respuestas de análisis.
 ## 📁 Estructura del repositorio
 ```
-ParqueFauna/
+parqueFauna/
 ├── README.md
+├── .gitignore
 ├── diagramas/
-│   └── UML.png                     
+│   └── Diagrama_parque_fauna.png
 ├── documentacion/
 │   ├── matriz_capacidades.csv
 │   └── pruebas.md
 └── src/
     ├── app/
     │   └── Main.java
-    ├── contratos/
-    │   ├── Volador.java
-    │   ├── Nadador.java
+    ├── contratos/                  # 6 interfaces (capacidades)
+    │   ├── Buceador.java
     │   ├── Caminante.java
-    │   ├── Trepador.java
     │   ├── Corredor.java
-    │   └── Buceador.java
-    ├── modelo/
-    │   ├── Animal.java
-    │   ├── Mamifero.java
-    │   ├── Ave.java
-    │   ├── Reptil.java
-    │   ├── Pez.java
-    │   ├── Invertebrado.java
-    │   ├── Pato.java
+    │   ├── Nadador.java
+    │   ├── Trepador.java
+    │   └── Volador.java
+    ├── modelo/                     # 6 abstractas + 27 concretas
+    │   ├── Animal.java             # abstracta (base)
+    │   ├── Mamifero.java           # abstracta
+    │   ├── Ave.java                # abstracta
+    │   ├── Reptil.java             # abstracta
+    │   ├── Pez.java                # abstracta
+    │   ├── Invertebrado.java       # abstracta
     │   ├── Aguila.java
-    │   ├── Pinguino.java
-    │   ├── TortugaTerrestre.java
-    │   ├── Delfin.java
-    │   ├── Ganso.java
-    │   ├── Cisne.java
-    │   ├── Foca.java
-    │   ├── Elefante.java
-    │   ├── Murcielago.java
     │   ├── Avestruz.java
-    │   ├── Tiburon.java
+    │   ├── Buho.java
+    │   ├── Caballo.java
+    │   ├── Cisne.java
     │   ├── Cocodrilo.java
-    │   ├── Hipopotamo.java
+    │   ├── Delfin.java
+    │   ├── Elefante.java
     │   ├── Flamenco.java
-    │   ├── Perro.java
-    │   ├── Orca.java
-    │   ├── Pelicano.java
-    │   ├── Lobo.java        
-    │   ├── Caballo.java     
-    │   ├── Buho.java        
-    │   ├── Mono.java
-    │   ├── Jaguar.java
+    │   ├── Foca.java
+    │   ├── Ganso.java
     │   ├── Guepardo.java
+    │   ├── Hipopotamo.java
+    │   ├── Jaguar.java
     │   ├── Koala.java
+    │   ├── Lobo.java
+    │   ├── Mono.java
+    │   ├── Murcielago.java
     │   ├── Nutria.java
-    │   └── Pulpo.java
+    │   ├── Orca.java
+    │   ├── Pato.java
+    │   ├── Pelicano.java
+    │   ├── Perro.java
+    │   ├── Pinguino.java
+    │   ├── Pulpo.java
+    │   ├── Tiburon.java
+    │   └── TortugaTerrestre.java
     └── servicios/
         └── ParqueFauna.java
 
 ```
 
-## 📊 Diagrama UML
-> **Imagen:** [Diagrama de clases](Diagrama_parque_fauna.png)
+### Resumen de componentes
+
+| Paquete | Contenido | Cantidad |
+|---|---|---|
+| `app` | Punto de entrada (`Main`) con el menú interactivo | 1 clase |
+| `contratos` | Interfaces de capacidades | 6 interfaces |
+| `modelo` | `Animal`, clases abstractas intermedias y clases concretas | 1 + 5 abstractas + 27 concretas |
+| `servicios` | Lógica de administración del parque (`ParqueFauna`) | 1 clase |
+
+## 4. Diagrama UML
+
+> El diagrama incluye clases abstractas, clases concretas, interfaces y sus relaciones (herencia, implementación y asociación con `ParqueFauna`).  
+> También se incluye la versión en imagen: [`diagramas/Diagrama_parque_fauna.png`](diagramas/Diagrama_parque_fauna.png)  
+> [Diagrama UML del parque de fauna](diagramas/Diagrama_parque_fauna.png)
+
+> **Leyenda:** `<|--` herencia (`extends`) · `..|>` implementación (`implements`) · `o--` agregación · `-->` uso · `*` método abstracto · `-` privado · `+` público.
 
 ```mermaid
 classDiagram
     direction TB
 
+    %% ===== INTERFACES (contratos) =====
+    class Volador {
+        <<interface>>
+        +volar() void
+    }
+    class Nadador {
+        <<interface>>
+        +nadar() void
+    }
+    class Caminante {
+        <<interface>>
+        +caminar() void
+    }
+    class Trepador {
+        <<interface>>
+        +trepar() void
+    }
+    class Corredor {
+        <<interface>>
+        +correr() void
+    }
+    class Buceador {
+        <<interface>>
+        +bucear() void
+    }
+
+    %% ===== CLASE BASE =====
     class Animal {
         <<abstract>>
         -int id
@@ -90,96 +173,262 @@ classDiagram
         -int energia
         -String habitat
         -int cantidadAlimentos
-        +emitirSonido()*
-        +obtenerTipoAnimal()* String
-        +copia()* Animal
-        +mostrarInformacion()
-        +descansar()
-        +descansar(int)
-        +alimentar()
-        +alimentar(int)
-        #consumirEnergia(int) boolean
+        +Animal(int id, String nombre, int edad, double peso, int energia, String habitat)
+        +getId() int
+        +setId(int id) void
+        +getNombre() String
+        +setNombre(String nombre) void
+        +getEdad() int
+        +setEdad(int edad) void
+        +getPeso() double
+        +setPeso(double peso) void
+        +getEnergia() int
+        +setEnergia(int energia) void
+        +getHabitat() String
+        +setHabitat(String habitat) void
+        +getCantidadAlimentos() int
+        +emitirSonido() void*
+        +obtenerTipoAnimal() String*
+        +copia() Animal*
+        +mostrarInformacion() void
+        +descansar() void
+        +descansar(int minutos) void
+        +alimentar() void
+        +alimentar(int cantidad) void
     }
 
+    %% ===== CLASES ABSTRACTAS INTERMEDIAS =====
     class Mamifero {
         <<abstract>>
         -String tipoPelaje
-        +mostrarInformacion()
+        +getTipoPelaje() String
+        +setTipoPelaje(String tipoPelaje) void
     }
     class Ave {
         <<abstract>>
         -double envergaduraAlas
-        +mostrarInformacion()
+        +getEnvergaduraAlas() double
+        +setEnvergaduraAlas(double envergaduraAlas) void
     }
     class Reptil {
         <<abstract>>
         -double temperaturaCorporal
-        +mostrarInformacion()
+        +getTemperaturaCorporal() double
+        +setTemperaturaCorporal(double temperaturaCorporal) void
     }
     class Pez {
         <<abstract>>
         -String tipoAgua
-        +mostrarInformacion()
+        +getTipoAgua() String
+        +setTipoAgua(String tipoAgua) void
     }
     class Invertebrado {
         <<abstract>>
-        -String tipoExoesqueleto
-        +mostrarInformacion()
+        -int numeroBrazos
+        +getNumeroBrazos() int
+        +setNumeroBrazos(int numeroBrazos) void
     }
 
-    class Volador {
-        <<interface>>
-        +volar()
+    %% ===== CLASES CONCRETAS =====
+    class Pato {
+        +emitirSonido() void
+        +obtenerTipoAnimal() String
+        +copia() Pato
+        +volar() void
+        +nadar() void
+        +caminar() void
     }
-    class Nadador {
-        <<interface>>
-        +nadar()
+    class Aguila {
+        +emitirSonido() void
+        +obtenerTipoAnimal() String
+        +copia() Aguila
+        +volar() void
+        +caminar() void
     }
-    class Caminante {
-        <<interface>>
-        +caminar()
+    class Pinguino {
+        +emitirSonido() void
+        +obtenerTipoAnimal() String
+        +copia() Pinguino
+        +nadar() void
+        +caminar() void
+        +bucear() void
     }
-    class Trepador {
-        <<interface>>
-        +trepar()
+    class Ganso {
+        +emitirSonido() void
+        +obtenerTipoAnimal() String
+        +copia() Ganso
+        +volar() void
+        +nadar() void
+        +caminar() void
     }
-    class Corredor {
-        <<interface>>
-        +correr()
+    class Cisne {
+        +emitirSonido() void
+        +obtenerTipoAnimal() String
+        +copia() Cisne
+        +volar() void
+        +nadar() void
+        +caminar() void
     }
-    class Buceador {
-        <<interface>>
-        +bucear()
+    class Avestruz {
+        +emitirSonido() void
+        +obtenerTipoAnimal() String
+        +copia() Avestruz
+        +caminar() void
+        +correr() void
+    }
+    class Flamenco {
+        +emitirSonido() void
+        +obtenerTipoAnimal() String
+        +copia() Flamenco
+        +volar() void
+        +caminar() void
+    }
+    class Pelicano {
+        +emitirSonido() void
+        +obtenerTipoAnimal() String
+        +copia() Pelicano
+        +volar() void
+        +nadar() void
+        +caminar() void
+    }
+    class Buho {
+        +emitirSonido() void
+        +obtenerTipoAnimal() String
+        +copia() Buho
+        +volar() void
+        +caminar() void
+    }
+    class Delfin {
+        +emitirSonido() void
+        +obtenerTipoAnimal() String
+        +copia() Delfin
+        +nadar() void
+        +bucear() void
+    }
+    class Foca {
+        +emitirSonido() void
+        +obtenerTipoAnimal() String
+        +copia() Foca
+        +nadar() void
+        +caminar() void
+        +bucear() void
+    }
+    class Elefante {
+        +emitirSonido() void
+        +obtenerTipoAnimal() String
+        +copia() Elefante
+        +nadar() void
+        +caminar() void
+    }
+    class Murcielago {
+        +emitirSonido() void
+        +obtenerTipoAnimal() String
+        +copia() Murcielago
+        +volar() void
+    }
+    class Hipopotamo {
+        +emitirSonido() void
+        +obtenerTipoAnimal() String
+        +copia() Hipopotamo
+        +nadar() void
+        +caminar() void
+    }
+    class Perro {
+        +emitirSonido() void
+        +obtenerTipoAnimal() String
+        +copia() Perro
+        +nadar() void
+        +caminar() void
+        +correr() void
+    }
+    class Orca {
+        +emitirSonido() void
+        +obtenerTipoAnimal() String
+        +copia() Orca
+        +nadar() void
+        +bucear() void
+    }
+    class Caballo {
+        +emitirSonido() void
+        +obtenerTipoAnimal() String
+        +copia() Caballo
+        +caminar() void
+        +correr() void
+    }
+    class Lobo {
+        +emitirSonido() void
+        +obtenerTipoAnimal() String
+        +copia() Lobo
+        +nadar() void
+        +caminar() void
+        +correr() void
+    }
+    class Mono {
+        +emitirSonido() void
+        +obtenerTipoAnimal() String
+        +copia() Mono
+        +caminar() void
+        +trepar() void
+    }
+    class Jaguar {
+        +emitirSonido() void
+        +obtenerTipoAnimal() String
+        +copia() Jaguar
+        +nadar() void
+        +caminar() void
+        +trepar() void
+        +correr() void
+    }
+    class Guepardo {
+        +emitirSonido() void
+        +obtenerTipoAnimal() String
+        +copia() Guepardo
+        +caminar() void
+        +correr() void
+    }
+    class Koala {
+        +emitirSonido() void
+        +obtenerTipoAnimal() String
+        +copia() Koala
+        +caminar() void
+        +trepar() void
+    }
+    class Nutria {
+        +emitirSonido() void
+        +obtenerTipoAnimal() String
+        +copia() Nutria
+        +nadar() void
+        +caminar() void
+        +bucear() void
+    }
+    class TortugaTerrestre {
+        +emitirSonido() void
+        +obtenerTipoAnimal() String
+        +copia() TortugaTerrestre
+        +caminar() void
+    }
+    class Cocodrilo {
+        +emitirSonido() void
+        +obtenerTipoAnimal() String
+        +copia() Cocodrilo
+        +nadar() void
+        +caminar() void
+    }
+    class Tiburon {
+        +emitirSonido() void
+        +obtenerTipoAnimal() String
+        +copia() Tiburon
+        +nadar() void
+    }
+    class Pulpo {
+        +emitirSonido() void
+        +obtenerTipoAnimal() String
+        +copia() Pulpo
+        +nadar() void
+        +bucear() void
     }
 
-    class Pato
-    class Aguila
-    class Pinguino
-    class TortugaTerrestre
-    class Delfin
-    class Ganso
-    class Cisne
-    class Foca
-    class Elefante
-    class Murcielago
-    class Avestruz
-    class Tiburon
-    class Cocodrilo
-    class Hipopotamo
-    class Flamenco
-    class Perro
-    class Orca
-    class Pelicano
-    class Lobo
-    class Caballo
-    class Buho
-    class Mono
-    class Jaguar
-    class Guepardo
-    class Koala
-    class Nutria
-    class Pulpo
-
+    %% ===== SERVICIO Y PUNTO DE ENTRADA =====
     class ParqueFauna {
         -ArrayList~Animal~ animales
         -HashMap~Integer,Animal~ animalesPorId
@@ -189,35 +438,26 @@ classDiagram
         -ArrayList~Trepador~ trepadores
         -ArrayList~Corredor~ corredores
         -ArrayList~Buceador~ buceadores
-        +registrar(Animal)
-        +eliminar(int)
-        +buscarPorId(int) Animal
-        +buscarPorNombre(String) List
-        +duplicar(int, int)
-        +mostrarEstadisticas()
+        +registrarAnimal(Animal animal) boolean
+        +eliminarAnimal(int id) boolean
+        +buscarPorId(int id) Animal
+        +buscarPorNombre(String nombre) ArrayList~Animal~
+        +duplicarAnimal(int id) Animal
+        +clasificarPorCapacidad(Animal animal) void
+        +ejecutarActividad(int id, String actividad) void
+        +mostrarEstadisticas() void
+    }
+    class Main {
+        +main(String[] args) void$
+        -mostrarMenu() void$
     }
 
+    %% ===== HERENCIA =====
     Animal <|-- Mamifero
     Animal <|-- Ave
     Animal <|-- Reptil
     Animal <|-- Pez
     Animal <|-- Invertebrado
-
-    Mamifero <|-- Delfin
-    Mamifero <|-- Foca
-    Mamifero <|-- Elefante
-    Mamifero <|-- Murcielago
-    Mamifero <|-- Hipopotamo
-    Mamifero <|-- Perro
-    Mamifero <|-- Orca
-    Mamifero <|-- Lobo
-    Mamifero <|-- Caballo
-    Mamifero <|-- Mono
-    Mamifero <|-- Jaguar
-    Mamifero <|-- Guepardo
-    Mamifero <|-- Koala
-    Mamifero <|-- Nutria
-
     Ave <|-- Pato
     Ave <|-- Aguila
     Ave <|-- Pinguino
@@ -227,85 +467,329 @@ classDiagram
     Ave <|-- Flamenco
     Ave <|-- Pelicano
     Ave <|-- Buho
-
+    Mamifero <|-- Delfin
+    Mamifero <|-- Foca
+    Mamifero <|-- Elefante
+    Mamifero <|-- Murcielago
+    Mamifero <|-- Hipopotamo
+    Mamifero <|-- Perro
+    Mamifero <|-- Orca
+    Mamifero <|-- Caballo
+    Mamifero <|-- Lobo
+    Mamifero <|-- Mono
+    Mamifero <|-- Jaguar
+    Mamifero <|-- Guepardo
+    Mamifero <|-- Koala
+    Mamifero <|-- Nutria
     Reptil <|-- TortugaTerrestre
     Reptil <|-- Cocodrilo
     Pez <|-- Tiburon
     Invertebrado <|-- Pulpo
 
-    Volador <|.. Pato
-    Volador <|.. Aguila
-    Volador <|.. Ganso
-    Volador <|.. Cisne
-    Volador <|.. Murcielago
-    Volador <|.. Flamenco
-    Volador <|.. Pelicano
-    Volador <|.. Buho
+    %% ===== IMPLEMENTACION DE INTERFACES =====
+    Pato ..|> Volador
+    Pato ..|> Nadador
+    Pato ..|> Caminante
+    Aguila ..|> Volador
+    Aguila ..|> Caminante
+    Pinguino ..|> Nadador
+    Pinguino ..|> Caminante
+    Pinguino ..|> Buceador
+    Ganso ..|> Volador
+    Ganso ..|> Nadador
+    Ganso ..|> Caminante
+    Cisne ..|> Volador
+    Cisne ..|> Nadador
+    Cisne ..|> Caminante
+    Avestruz ..|> Caminante
+    Avestruz ..|> Corredor
+    Flamenco ..|> Volador
+    Flamenco ..|> Caminante
+    Pelicano ..|> Volador
+    Pelicano ..|> Nadador
+    Pelicano ..|> Caminante
+    Buho ..|> Volador
+    Buho ..|> Caminante
+    Delfin ..|> Nadador
+    Delfin ..|> Buceador
+    Foca ..|> Nadador
+    Foca ..|> Caminante
+    Foca ..|> Buceador
+    Elefante ..|> Nadador
+    Elefante ..|> Caminante
+    Murcielago ..|> Volador
+    Hipopotamo ..|> Nadador
+    Hipopotamo ..|> Caminante
+    Perro ..|> Nadador
+    Perro ..|> Caminante
+    Perro ..|> Corredor
+    Orca ..|> Nadador
+    Orca ..|> Buceador
+    Caballo ..|> Caminante
+    Caballo ..|> Corredor
+    Lobo ..|> Nadador
+    Lobo ..|> Caminante
+    Lobo ..|> Corredor
+    Mono ..|> Caminante
+    Mono ..|> Trepador
+    Jaguar ..|> Nadador
+    Jaguar ..|> Caminante
+    Jaguar ..|> Trepador
+    Jaguar ..|> Corredor
+    Guepardo ..|> Caminante
+    Guepardo ..|> Corredor
+    Koala ..|> Caminante
+    Koala ..|> Trepador
+    Nutria ..|> Nadador
+    Nutria ..|> Caminante
+    Nutria ..|> Buceador
+    TortugaTerrestre ..|> Caminante
+    Cocodrilo ..|> Nadador
+    Cocodrilo ..|> Caminante
+    Tiburon ..|> Nadador
+    Pulpo ..|> Nadador
+    Pulpo ..|> Buceador
 
-    Nadador <|.. Pato
-    Nadador <|.. Pinguino
-    Nadador <|.. Ganso
-    Nadador <|.. Cisne
-    Nadador <|.. Delfin
-    Nadador <|.. Foca
-    Nadador <|.. Orca
-    Nadador <|.. Tiburon
-    Nadador <|.. Cocodrilo
-    Nadador <|.. Hipopotamo
-    Nadador <|.. Jaguar
-    Nadador <|.. Nutria
-    Nadador <|.. Pulpo
-    Nadador <|.. Pelicano
-
-    Caminante <|.. Pato
-    Caminante <|.. Aguila
-    Caminante <|.. Pinguino
-    Caminante <|.. TortugaTerrestre
-    Caminante <|.. Ganso
-    Caminante <|.. Cisne
-    Caminante <|.. Foca
-    Caminante <|.. Elefante
-    Caminante <|.. Murcielago
-    Caminante <|.. Avestruz
-    Caminante <|.. Cocodrilo
-    Caminante <|.. Hipopotamo
-    Caminante <|.. Flamenco
-    Caminante <|.. Perro
-    Caminante <|.. Pelicano
-    Caminante <|.. Lobo
-    Caminante <|.. Caballo
-    Caminante <|.. Buho
-    Caminante <|.. Mono
-    Caminante <|.. Jaguar
-    Caminante <|.. Guepardo
-    Caminante <|.. Koala
-    Caminante <|.. Nutria
-
-    Trepador <|.. Murcielago
-    Trepador <|.. Buho
-    Trepador <|.. Mono
-    Trepador <|.. Jaguar
-    Trepador <|.. Koala
-
-    Corredor <|.. Avestruz
-    Corredor <|.. Perro
-    Corredor <|.. Lobo
-    Corredor <|.. Caballo
-    Corredor <|.. Jaguar
-    Corredor <|.. Guepardo
-
-    Buceador <|.. Pinguino
-    Buceador <|.. Delfin
-    Buceador <|.. Foca
-    Buceador <|.. Orca
-    Buceador <|.. Tiburon
-    Buceador <|.. Nutria
-    Buceador <|.. Pulpo
-
-    ParqueFauna o-- Animal : gestiona
+    %% ===== ASOCIACIONES =====
+    Main --> ParqueFauna : usa
+    ParqueFauna o-- Animal : animales / animalesPorId
+    ParqueFauna o-- Volador
+    ParqueFauna o-- Nadador
+    ParqueFauna o-- Caminante
+    ParqueFauna o-- Trepador
+    ParqueFauna o-- Corredor
+    ParqueFauna o-- Buceador
 ```
 
+## 5. Diseño del modelo
+
+### 5.1 Clase base `Animal` (abstracta)
+
+Todos los atributos son **privados** y se acceden mediante getters y setters con validaciones.
+
+| Atributo | Tipo | Validación |
+|---|---|---|
+| `id` | `int` | Positivo y único en el parque |
+| `nombre` | `String` | No vacío |
+| `edad` | `int` | No negativa |
+| `peso` | `double` | Mayor que cero |
+| `energia` | `int` | Entre 0 y 100 |
+| `habitat` | `String` | Hábitat asignado |
+| `cantidadAlimentos` | `int` | No negativa |
+
+**Métodos abstractos** (cada clase concreta los implementa):
+
+```java
+public abstract void emitirSonido();
+public abstract String obtenerTipoAnimal();
+public abstract Animal copia();
+```
+
+**Métodos concretos** (con sobrecarga en `descansar` y `alimentar`):
+
+```java
+public void mostrarInformacion();
+public void descansar();
+public void descansar(int minutos);
+public void alimentar();
+public void alimentar(int cantidad);
+```
+
+### 5.2 Herencia multinivel
+
+Las clases abstractas intermedias definen un atributo propio y usan `super()` en sus constructores.
+
+| Clase abstracta | Atributo propio | Animales |
+|---|---|---|
+| `Mamifero` | `tipoPelaje` | Delfín, Foca, Elefante, Murciélago, Hipopótamo, Perro, Orca, Lobo, Caballo, Mono, Jaguar, Guepardo, Koala, Nutria |
+| `Ave` | `envergaduraAlas` | Pato, Águila, Pingüino, Ganso, Cisne, Avestruz, Flamenco, Pelícano, Búho |
+| `Reptil` | `temperaturaCorporal` | Tortuga terrestre, Cocodrilo |
+| `Pez` | `tipoAgua` | Tiburón |
+| `Invertebrado` | _atributo propio_ | Pulpo |
+
+```text
+Animal (abstracta)
+ ├── Mamifero (abstracta) ── Delfín, Foca, Elefante, Murciélago, Hipopótamo, Perro, Orca,
+ │                           Lobo, Caballo, Mono, Jaguar, Guepardo, Koala, Nutria
+ ├── Ave (abstracta) ─────── Pato, Águila, Pingüino, Ganso, Cisne, Avestruz, Flamenco,
+ │                           Pelícano, Búho
+ ├── Reptil (abstracta) ──── Tortuga terrestre, Cocodrilo
+ ├── Pez (abstracta) ─────── Tiburón
+ └── Invertebrado (abstracta) ── Pulpo
+```
+
+### 5.3 Interfaces (capacidades)
+
+```java
+public interface Volador   { void volar();   }
+public interface Nadador   { void nadar();   }
+public interface Caminante { void caminar(); }
+public interface Trepador  { void trepar();  }
+public interface Corredor  { void correr();  }
+public interface Buceador  { void bucear();  }
+```
+
+Cada animal implementa **únicamente** las interfaces de sus capacidades habituales; no existen métodos vacíos para capacidades inexistentes.
+
+### 5.4 Animales implementados (27 clases concretas)
+
+| N.º | Animal | Origen |
+|---|---|---|
+| 1 | Pato | Fase 1 |
+| 2 | Águila | Fase 1 |
+| 3 | Pingüino | Fase 1 |
+| 4 | Tortuga terrestre | Fase 1 |
+| 5 | Delfín | Fase 1 |
+| 6 | Ganso | Fase 1 |
+| 7 | Cisne | Fase 1 |
+| 8 | Foca | Fase 1 |
+| 9 | Elefante | Fase 1 |
+| 10 | Murciélago | Fase 1 |
+| 11 | Avestruz | Fase 1 |
+| 12 | Tiburón | Fase 1 |
+| 13 | Cocodrilo | Fase 1 |
+| 14 | Hipopótamo | Fase 1 |
+| 15 | Flamenco | Fase 1 |
+| 16 | Perro | Fase 1 |
+| 17 | Orca | Fase 1 |
+| 18 | Pelícano | Fase 1 |
+| 19 | Búho | Libre elección |
+| 20 | Caballo | Libre elección |
+| 21 | Lobo | Libre elección |
+| 22 | Mono | Fase 4 |
+| 23 | Jaguar | Fase 4 |
+| 24 | Guepardo | Fase 4 |
+| 25 | Koala | Fase 4 |
+| 26 | Nutria | Fase 4 |
+| 27 | Pulpo | Fase 4 |
+
+## 6. Matriz de capacidades  
+La matriz completa se conserva en [documentacion/matriz_capacidades.csv](documentacion/matriz_capacidades.csv)
+## 7. Reglas de negocio
+
+### 7.1 Efecto de las actividades sobre la energía
+
+| Actividad | Efecto sobre la energía |
+|---|---|
+| Alimentar sin parámetros | +20 |
+| Alimentar con cantidad | +5 por unidad |
+| Descansar sin parámetros | +10 |
+| Descansar con minutos | +1 por minuto |
+| Volar | −15 |
+| Nadar | −10 |
+| Caminar | −5 |
+| Trepar | −12 |
+| Correr | −20 |
+| Bucear | −18 |
+
+- La energía siempre se limita al rango **0–100**.
+- Si la energía es **insuficiente**, la actividad se rechaza.
+- Cada llamada válida a `alimentar` incrementa en uno el contador `cantidadAlimentos`.
+- Los valores son de **simulación**, no biológicos.
+
+### 7.2 Colecciones del servicio `ParqueFauna`
+
+```java
+ArrayList<Animal> animales = new ArrayList<>();
+HashMap<Integer, Animal> animalesPorId = new HashMap<>();
+ArrayList<Volador> voladores = new ArrayList<>();
+ArrayList<Nadador> nadadores = new ArrayList<>();
+ArrayList<Caminante> caminantes = new ArrayList<>();
+ArrayList<Trepador> trepadores = new ArrayList<>();
+ArrayList<Corredor> corredores = new ArrayList<>();
+ArrayList<Buceador> buceadores = new ArrayList<>();
+```
+
+- Los animales se **clasifican automáticamente** con `instanceof` y casting explícito al registrarlos.
+- Las colecciones se mantienen actualizadas al **registrar, eliminar o duplicar**.
+- **No se permiten IDs repetidos.**
+
+### 7.3 Duplicación con retorno covariante
+
+Cada clase concreta sobrescribe `copia()` retornando su propio tipo:
+
+```java
+@Override
+public Pato copia() {
+    // Crea y retorna una copia independiente del objeto
+}
+```
+
+- La copia conserva los atributos y el tipo concreto.
+- Recibe un **nuevo ID** antes de registrarse.
+- Modificar la copia **no altera** el original.
+
+## 8. Compilación
+
+**Requisitos:** JDK 17 o superior (compatible con versiones anteriores desde JDK 8).
+
+Verificar la instalación:
+
+```bash
+java -version
+javac -version
+```
+
+Desde la carpeta raíz del proyecto (`parqueFauna/`):
+
+**Linux / macOS**
+
+```bash
+mkdir -p out
+javac -d out $(find src -name "*.java")
+```
+
+**Windows (PowerShell)**
+
+```powershell
+mkdir out -Force
+javac -d out (Get-ChildItem -Path src -Recurse -Filter *.java).FullName
+```
+
+**Windows (CMD)**
+
+```cmd
+mkdir out
+dir /s /B src\*.java > fuentes.txt
+javac -d out @fuentes.txt
+```
+
+## 9. Ejecución
+
+```bash
+java -cp out app.Main
+```
+
+**Desde IntelliJ IDEA:** 
+abrir el proyecto, ubicar `src/app/Main.java` y ejecutar con ▶ _Run 'Main.main()'
+
+## 11. Pruebas de funcionamiento
+
+El detalle completo (entradas, salidas y evidencias) está en [`documentacion/pruebas.md`](documentacion/pruebas.md).
+
+| N.º | Caso | Resultado esperado | Resultado obtenido | Estado |
+|:---:|---|---|---|:---:|
+| 1 | Registrar animal válido | Registro exitoso | _completar_ | ☐ |
+| 2 | ID existente | Rechazado | _completar_ | ☐ |
+| 3 | Edad negativa | Rechazada | _completar_ | ☐ |
+| 4 | Peso negativo | Rechazado | _completar_ | ☐ |
+| 5 | Buscar animal inexistente | Mensaje informativo | _completar_ | ☐ |
+| 6 | Pato vuela con energía 100 | Energía final 85 | _completar_ | ☐ |
+| 7 | Elefante intenta volar | Capacidad no soportada | _completar_ | ☐ |
+| 8 | Delfín nada con energía 5 | Energía insuficiente | _completar_ | ☐ |
+| 9 | Alimentar sin parámetros con energía 90 | Energía final 100 | _completar_ | ☐ |
+| 10 | Descansar 30 min con energía 80 | Energía final 100 | _completar_ | ☐ |
+| 11 | Duplicar animal | Objeto independiente | _completar_ | ☐ |
+| 12 | Modificar copia | Original sin cambios | _completar_ | ☐ |
+| 13 | Eliminar animal | Colecciones actualizadas | _completar_ | ☐ |
+| 14 | Clasificar varias capacidades | Listas correspondientes | _completar_ | ☐ |
+| 15 | Estadísticas sin animales | Sin errores | _completar_ | ☐ |
+| 16 | Opción inválida | Mensaje y retorno al menú | _completar_ | ☐ |
 ---
+
+## 12. Preguntas de análisis
+
+
 > ***Autora:** Melva Suarez*  
 > ***Link del repositorio:** [Parque Fauna](https://github.com/MelvaSuarez29/sistema-parque-fauna.git)*  
 > El proyecto académico fue desarrollado con fines educativos como actividad de  implementación de
