@@ -664,8 +664,44 @@ Cada animal implementa **únicamente** las interfaces de sus capacidades habitua
 | 26 | Nutria | Fase 4 |
 | 27 | Pulpo | Fase 4 |
 
-## 6. Matriz de capacidades  
-> La matriz completa se conserva en [documentacion/matriz_capacidades.csv](documentacion/matriz_capacidades.csv)
+## 6. Matriz de capacidades
+
+> La matriz también se conserva en [documentacion/matriz_capacidades.csv](documentacion/matriz_capacidades.csv).  
+> ✔ = capacidad habitual de la especie (implementa la interfaz) · · = no la tiene (no implementa la interfaz).
+
+| N.º | Animal | Clase | Volar | Nadar | Caminar | Trepar | Correr | Bucear | Total |
+|:--:|---|---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| 1 | Pato | Ave | ✔ | ✔ | ✔ | · | · | · | 3 |
+| 2 | Águila | Ave | ✔ | · | ✔ | · | · | · | 2 |
+| 3 | Pingüino | Ave | · | ✔ | ✔ | · | · | ✔ | 3 |
+| 4 | Ganso | Ave | ✔ | ✔ | ✔ | · | · | · | 3 |
+| 5 | Cisne | Ave | ✔ | ✔ | ✔ | · | · | · | 3 |
+| 6 | Avestruz | Ave | · | · | ✔ | · | ✔ | · | 2 |
+| 7 | Flamenco | Ave | ✔ | · | ✔ | · | · | · | 2 |
+| 8 | Pelícano | Ave | ✔ | ✔ | ✔ | · | · | · | 3 |
+| 9 | Loro | Ave | ✔ | · | ✔ | · | · | · | 2 |
+| 10 | Delfín | Mamifero | · | ✔ | · | · | · | ✔ | 2 |
+| 11 | Foca | Mamifero | · | ✔ | ✔ | · | · | ✔ | 3 |
+| 12 | Elefante | Mamifero | · | ✔ | ✔ | · | · | · | 2 |
+| 13 | Murciélago | Mamifero | ✔ | · | · | · | · | · | 1 |
+| 14 | Hipopótamo | Mamifero | · | ✔ | ✔ | · | · | · | 2 |
+| 15 | Perro | Mamifero | · | ✔ | ✔ | · | ✔ | · | 3 |
+| 16 | Orca | Mamifero | · | ✔ | · | · | · | ✔ | 2 |
+| 17 | Lobo | Mamifero | · | ✔ | ✔ | · | ✔ | · | 3 |
+| 18 | Mono | Mamifero | · | · | ✔ | ✔ | · | · | 2 |
+| 19 | Jaguar | Mamifero | · | ✔ | ✔ | ✔ | ✔ | · | 4 |
+| 20 | Guepardo | Mamifero | · | · | ✔ | · | ✔ | · | 2 |
+| 21 | Koala | Mamifero | · | · | ✔ | ✔ | · | · | 2 |
+| 22 | Nutria | Mamifero | · | ✔ | ✔ | · | · | ✔ | 3 |
+| 23 | Tortuga terrestre | Reptil | · | · | ✔ | · | · | · | 1 |
+| 24 | Cocodrilo | Reptil | · | ✔ | ✔ | · | · | · | 2 |
+| 25 | Lagarto | Reptil | · | · | ✔ | ✔ | · | · | 2 |
+| 26 | Tiburón | Pez | · | ✔ | · | · | · | · | 1 |
+| 27 | Pulpo | Invertebrado | · | ✔ | · | · | · | ✔ | 2 |
+| | **Total** | | **8** | **17** | **22** | **4** | **5** | **6** | **62** |
+
+
+
 ## 7. Reglas de negocio
 
 ### 7.1 Efecto de las actividades sobre la energía
