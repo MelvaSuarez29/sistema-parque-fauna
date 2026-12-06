@@ -1,4 +1,5 @@
 package contratos;
 
-public class Caminante {
+public interface Caminante {
+    void caminar();
 }

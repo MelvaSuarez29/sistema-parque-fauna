@@ -1,4 +1,5 @@
 package contratos;
 
-public class Trepador {
+public interface Trepador {
+    void trepar();
 }

@@ -1,4 +1,5 @@
 package contratos;
 
-public class Volador {
+public interface Volador {
+    void voltar();
 }

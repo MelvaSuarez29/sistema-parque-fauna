@@ -1,4 +1,5 @@
 package contratos;
 
-public class Nadador {
+public interface Nadador {
+    void nadar();
 }

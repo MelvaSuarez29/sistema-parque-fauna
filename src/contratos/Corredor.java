@@ -1,4 +1,5 @@
 package contratos;
 
-public class Corredor {
+public interface Corredor {
+    void correr();
 }

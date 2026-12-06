@@ -1,4 +1,5 @@
 package contratos;
 
-public class Buceador {
+public interface Buceador {
+    void bucear();
 }
