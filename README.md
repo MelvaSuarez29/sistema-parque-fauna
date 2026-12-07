@@ -802,26 +802,9 @@ abrir el proyecto, ubicar `src/app/Main.java` y ejecutar con ▶ _Run 'Main.main
 
 ## 11. Pruebas de funcionamiento
 
-El detalle completo (entradas, salidas y evidencias) está en [`documentacion/pruebas.md`](documentacion/pruebas.md).
+El detalle completo (entradas, salidas y evidencias) está en:
+[`documentacion/pruebas.md`](documentacion/pruebas.md).
 
-| N.º | Caso | Resultado esperado | Resultado obtenido | Estado |
-|:---:|---|---|---|:---:|
-| 1 | Registrar animal válido | Registro exitoso | _completar_ | ☐ |
-| 2 | ID existente | Rechazado | _completar_ | ☐ |
-| 3 | Edad negativa | Rechazada | _completar_ | ☐ |
-| 4 | Peso negativo | Rechazado | _completar_ | ☐ |
-| 5 | Buscar animal inexistente | Mensaje informativo | _completar_ | ☐ |
-| 6 | Pato vuela con energía 100 | Energía final 85 | _completar_ | ☐ |
-| 7 | Elefante intenta volar | Capacidad no soportada | _completar_ | ☐ |
-| 8 | Delfín nada con energía 5 | Energía insuficiente | _completar_ | ☐ |
-| 9 | Alimentar sin parámetros con energía 90 | Energía final 100 | _completar_ | ☐ |
-| 10 | Descansar 30 min con energía 80 | Energía final 100 | _completar_ | ☐ |
-| 11 | Duplicar animal | Objeto independiente | _completar_ | ☐ |
-| 12 | Modificar copia | Original sin cambios | _completar_ | ☐ |
-| 13 | Eliminar animal | Colecciones actualizadas | _completar_ | ☐ |
-| 14 | Clasificar varias capacidades | Listas correspondientes | _completar_ | ☐ |
-| 15 | Estadísticas sin animales | Sin errores | _completar_ | ☐ |
-| 16 | Opción inválida | Mensaje y retorno al menú | _completar_ | ☐ |
 ---
 
 ## 12. Preguntas de análisis
