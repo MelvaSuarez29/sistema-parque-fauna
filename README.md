@@ -809,14 +809,29 @@ El detalle completo (entradas, salidas y evidencias) está en:
 
 ## 12. Preguntas de análisis
 
-1. ¿Qué ventajas proporciona la herencia multinivel?
-2. ¿Por qué las capacidades son interfaces?
-3. ¿Qué diferencia existe entre `extends` e `implements`?
-4. ¿Por qué un animal puede pertenecer a varias colecciones?
-5. ¿Qué ventaja proporciona el retorno covariante?
-6. ¿Por qué usar `instanceof` antes de un casting?
-7. ¿Qué ventajas ofrece `HashMap` frente a `ArrayList` al buscar por ID?
-8. ¿Cómo incorporar una nueva especie sin modificar las clases existentes?
+**1. ¿Qué ventajas proporciona la herencia multinivel?**
+Permite reutilizar código y colocar cada atributo en el nivel que le corresponde: `Animal` guarda lo común a todos (id, nombre, edad, peso, energía), `Ave` agrega `envergaduraAlas` y `Pato` solo define lo propio de su especie. Si se cambia una validación en `Animal`, las 27 clases la heredan sin tocar nada más. Además, la jerarquía refleja la clasificación biológica (mamíferos, aves, reptiles, peces e invertebrados) y permite tratar a cualquier especie como `Animal` mediante polimorfismo.
+
+**2. ¿Por qué las capacidades son interfaces?**
+Porque volar, nadar o caminar son habilidades que comparten animales de ramas distintas (un `Pato` y un `Murcielago` vuelan, pero no tienen la misma clase padre) y Java no permite heredar de varias clases. Con interfaces, cada animal combina solo las capacidades que tiene (`Pato` implementa tres, `Jaguar` cuatro, `Murcielago` una) sin escribir métodos vacíos para lo que no puede hacer, y el parque puede agruparlos por capacidad.
+
+**3. ¿Qué diferencia existe entre `extends` e `implements`?**
+`extends` expresa herencia entre clases: la subclase recibe atributos y métodos de **una sola** superclase (`Pato extends Ave`). `implements` expresa que la clase cumple un contrato de una interfaz y está obligada a escribir sus métodos; una clase puede implementar **varias** (`implements Volador, Nadador, Caminante`).
+
+**4. ¿Por qué un animal puede pertenecer a varias colecciones?**
+Cada lista es una vista distinta de los mismos objetos y guarda **referencias**, no copias. Un `Pato` es a la vez un `Animal`, un `Volador`, un `Nadador` y un `Caminante`, así que aparece en `animales`, en `animalesPorId` y en las listas de esas tres capacidades. Por eso, al eliminar un animal hay que quitarlo de todas las colecciones.
+
+**5. ¿Qué ventaja proporciona el retorno covariante?**
+Permite que `copia()` de `Pato` devuelva un `Pato` aunque en `Animal` esté declarada como `Animal copia()`. Quien trabaja con la clase concreta obtiene el tipo exacto sin casting (`Pato otro = pato.copia();`), y quien trabaja con `Animal` sigue usando el método de forma polimórfica, como hace `ParqueFauna.duplicarAnimal()`.
+
+**6. ¿Por qué usar `instanceof` antes de un casting?**
+Porque convertir un objeto a un tipo que no es lanza `ClassCastException`. Con `if (animal instanceof Volador)` se comprueba que el animal realmente implemente la interfaz antes de hacer `(Volador) animal`; así el programa puede rechazar con un mensaje «capacidad no soportada» en lugar de fallar.
+
+**7. ¿Qué ventajas ofrece `HashMap` frente a `ArrayList` al buscar por ID?**
+`HashMap<Integer, Animal>` encuentra un animal por su clave en tiempo prácticamente constante (`get`, `containsKey`), mientras que en un `ArrayList` hay que recorrer los elementos uno a uno. Con muchos animales la diferencia es notable, y además `containsKey` permite validar rápido que un ID no esté repetido. El `ArrayList` se conserva para mantener el orden de registro y recorrer todos los animales.
+
+**8. ¿Cómo incorporar una nueva especie sin modificar las clases existentes?**
+Se crea una clase nueva que extienda la abstracta que corresponda (por ejemplo `Ave`), implemente las interfaces de sus capacidades y sobrescriba `emitirSonido()`, `obtenerTipoAnimal()` y `copia()`. `ParqueFauna` no cambia, porque trabaja con `Animal` y con las interfaces, y clasifica a la nueva especie automáticamente con `instanceof`. Solo si se quiere registrar desde el teclado habría que añadir una opción en la lista de especies del menú de `Main`.
 
 
 > ***Autora:** Melva Suarez*  

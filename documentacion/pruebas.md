@@ -5,105 +5,183 @@ Cada prueba cuenta con el caso, el resultado esperado y un espacio para colocar 
 
 | N.º | Caso | Resultado esperado | Resultado obtenido | Estado |
 |:---:|---|---|---|:---:|
-| 1 | Registrar animal válido | Registro exitoso | *[Captura 1]* | ☐ |
-| 2 | ID existente | Rechazado | *[Captura 2]* | ☐ |
-| 3 | Edad negativa | Rechazada | *[Captura 3]* | ☐ |
-| 4 | Peso negativo | Rechazado | *[Captura 4]* | ☐ |
-| 5 | Buscar animal inexistente | Mensaje informativo | *[Captura 5]* | ☐ |
-| 6 | Pato vuela con energía 100 | Energía final 85 | *[Captura 6]* | ☐ |
-| 7 | Elefante intenta volar | Capacidad no soportada | *[Captura 7]* | ☐ |
-| 8 | Delfín nada con energía 5 | Energía insuficiente | *[Captura 8]* | ☐ |
-| 9 | Alimentar sin parámetros con energía 90 | Energía final 100 | *[Captura 9]* | ☐ |
-| 10 | Descansar 30 min con energía 80 | Energía final 100 | *[Captura 10]* | ☐ |
-| 11 | Duplicar animal | Objeto independiente | *[Captura 11]* | ☐ |
-| 12 | Modificar copia | Original sin cambios | *[Captura 12]* | ☐ |
-| 13 | Eliminar animal | Colecciones actualizadas | *[Captura 13]* | ☐ |
-| 14 | Clasificar varias capacidades | Listas correspondientes | *[Captura 14]* | ☐ |
-| 15 | Estadísticas sin animales | Sin errores | *[Captura 15]* | ☐ |
-| 16 | Opción inválida | Mensaje y retorno al menú | *[Captura 16]* | ☐ |
+| 1 | Registrar animal válido | Registro exitoso | *[Captura 1](capturas/captura_01.png)* | ☐ |
+| 2 | ID existente | Rechazado | *[Captura 2](capturas/captura_02.png)* | ☐ |
+| 3 | Edad negativa | Rechazada | *[Captura 3](capturas/captura_03.png)* | ☐ |
+| 4 | Peso negativo | Rechazado | *[Captura 4](capturas/captura_04.png)* | ☐ |
+| 5 | Buscar animal inexistente | Mensaje informativo | *[Captura 5](capturas/captura_05.png)* | ☐ |
+| 6 | Pato vuela con energía 100 | Energía final 85 | *[Captura 6](capturas/captura_06.png)* | ☐ |
+| 7 | Elefante intenta volar | Capacidad no soportada | *[Captura 7](capturas/captura_07.png)* | ☐ |
+| 8 | Delfín nada con energía 5 | Energía insuficiente | *[Captura 8](capturas/captura_08.png)* | ☐ |
+| 9 | Alimentar sin parámetros con energía 90 | Energía final 100 | *[Captura 9](capturas/captura_09.png)* | ☐ |
+| 10 | Descansar 30 min con energía 80 | Energía final 100 | *[Captura 10](capturas/captura_10.png)* | ☐ |
+| 11 | Duplicar animal | Objeto independiente | *[Captura 11](capturas/captura_11.png)* | ☐ |
+| 12 | Modificar copia | Original sin cambios | *[Captura 12](capturas/captura_12.png)* | ☐ |
+| 13 | Eliminar animal | Colecciones actualizadas | *[Captura 13](capturas/captura_13.png)* | ☐ |
+| 14 | Clasificar varias capacidades | Listas correspondientes | *[Captura 14](capturas/captura_14.png)* | ☐ |
+| 15 | Estadísticas sin animales | Sin errores | *[Captura 15](capturas/captura_15.png)* | ☐ |
+| 16 | Opción inválida | Mensaje y retorno al menú | *[Captura 16](capturas/captura_16.png)* | ☐ |
+
+> Las capturas se guardan en la carpeta `documentacion/capturas/` con el nombre `captura_01.png`, `captura_02.png`, … `captura_16.png`.
 
 ---
 
-## Detalle de cada prueba
+## Prueba 1 — Registrar animal válido
 
-### 1. Registrar animal válido
-- **Pasos:** Opción `1` → tipo `1` (Pato) → ID `1` → nombre `Lucas` → edad `2` → peso `1.5` → energía `100` → hábitat `Estanque` → envergadura `0.8`.
-- **Resultado obtenido:** *Reemplazar con la captura de pantalla mostrando "Registro exitoso: Pato 'Lucas'".*
-- **Estado:** ☐
+- **Procedimiento:** Opción 1: tipo 1 (Pato), ID 1, «Donald», edad 3, peso 2.5, energía 100, hábitat «Laguna», envergadura 0.9. Luego opción 2.
+- **Resultado esperado:** Registro exitoso
+- **Qué debe verse en la captura:** Mensaje «Animal registrado correctamente» (ID 1, Pato «Donald»).
 
-### 2. ID existente
-- **Pasos:** Intentar registrar otro animal con el ID `1`.
-- **Resultado obtenido:** *Reemplazar con la captura mostrando "ID existente. Registro rechazado."*
-- **Estado:** ☐
+![Captura 1](capturas/captura_01.png)
 
-### 3. Edad negativa
-- **Pasos:** Registrar animal con edad `-5`.
-- **Resultado obtenido:** *Reemplazar con la captura mostrando el mensaje de validación.*
-- **Estado:** ☐
+[Ver Captura 1](capturas/captura_01.png)
 
-### 4. Peso negativo
-- **Pasos:** Registrar animal con peso `-2`.
-- **Resultado obtenido:** *Reemplazar con la captura mostrando el mensaje de validación.*
-- **Estado:** ☐
+## Prueba 2 — ID existente
 
-### 5. Buscar animal inexistente
-- **Pasos:** Opción `3` (Buscar por ID) → ID `999`.
-- **Resultado obtenido:** *Reemplazar con la captura mostrando "No existe animal con ID 999".*
-- **Estado:** ☐
+- **Procedimiento:** Registrar el Pato con ID 1; intentar registrar un Ganso (tipo 4) con ID 1; opción 2.
+- **Resultado esperado:** Rechazado
+- **Qué debe verse en la captura:** Mensaje «Registro rechazado: ya existe un animal con ID 1»; el parque conserva un solo animal.
 
-### 6. Pato vuela con energía 100
-- **Pasos:** Registrar un pato con energía `100` → Opción `10` (Actividad) → Volar → ID del pato.
-- **Resultado obtenido:** *Reemplazar con la captura mostrando que vuela y su energía baja a 85.*
-- **Estado:** ☐
+![Captura 2](capturas/captura_02.png)
 
-### 7. Elefante intenta volar
-- **Pasos:** Registrar un elefante → Opción `10` (Actividad) → Volar → ID del elefante.
-- **Resultado obtenido:** *Reemplazar con la captura mostrando "Capacidad no soportada: este animal no vuela."*
-- **Estado:** ☐
+[Ver Captura 2](capturas/captura_02.png)
 
-### 8. Delfín nada con energía 5
-- **Pasos:** Registrar un delfín con energía `5` → Opción `10` (Actividad) → Nadar → ID.
-- **Resultado obtenido:** *Reemplazar con la captura mostrando "energía insuficiente (requiere 10, tiene 5)".*
-- **Estado:** ☐
+## Prueba 3 — Edad negativa
 
-### 9. Alimentar sin parámetros con energía 90
-- **Pasos:** Registrar animal con energía `90` → Opción `11` (Alimentar) → Opción `1` → ID.
-- **Resultado obtenido:** *Reemplazar con la captura mostrando "Energía actual: 100".*
-- **Estado:** ☐
+- **Procedimiento:** Opción 1: Pato con edad -3.
+- **Resultado esperado:** Rechazada
+- **Qué debe verse en la captura:** Mensaje «Registro rechazado: La edad no puede ser negativa.»; no se registra nada.
 
-### 10. Descansar 30 min con energía 80
-- **Pasos:** Registrar animal con energía `80` → Opción `12` (Descansar) → Opción `2` (Minutos) → ID → `30`.
-- **Resultado obtenido:** *Reemplazar con la captura mostrando "Energía actual: 100".*
-- **Estado:** ☐
+![Captura 3](capturas/captura_03.png)
 
-### 11. Duplicar animal
-- **Pasos:** Opción `13` (Duplicar) → ID original → ID nuevo. Luego buscar ambos.
-- **Resultado obtenido:** *Reemplazar con la captura mostrando ambos animales registrados.*
-- **Estado:** ☐
+[Ver Captura 3](capturas/captura_03.png)
 
-### 12. Modificar copia
-- **Pasos:** Modificar el nombre de la copia → Opción `3` buscar el original → buscar la copia.
-- **Resultado obtenido:** *Reemplazar con la captura mostrando que el original conserva su nombre.*
-- **Estado:** ☐
+## Prueba 4 — Peso negativo
 
-### 13. Eliminar animal
-- **Pasos:** Opción `6` (Eliminar) → ID de la copia → Opción `2` (Mostrar todos).
-- **Resultado obtenido:** *Reemplazar con la captura mostrando que ya no aparece.*
-- **Estado:** ☐
+- **Procedimiento:** Opción 1: Pato con peso -2.
+- **Resultado esperado:** Rechazado
+- **Qué debe verse en la captura:** Mensaje «Registro rechazado: El peso debe ser mayor que cero.»; no se registra nada.
 
-### 14. Clasificar varias capacidades
-- **Pasos:** Opción `9` (Clasificar por capacidad) → elegir varias opciones (voladores, nadadores, etc.).
-- **Resultado obtenido:** *Reemplazar con la captura mostrando las listas.*
-- **Estado:** ☐
+![Captura 4](capturas/captura_04.png)
 
-### 15. Estadísticas sin animales
-- **Pasos:** Iniciar el sistema sin registrar nada → Opción `15` (Estadísticas).
-- **Resultado obtenido:** *Reemplazar con la captura mostrando "Total de animales: 0" sin errores.*
-- **Estado:** ☐
+[Ver Captura 4](capturas/captura_04.png)
 
-### 16. Opción inválida
-- **Pasos:** En el menú principal ingresar `99`.
-- **Resultado obtenido:** *Reemplazar con la captura mostrando "Opción inválida. Regresando al menú."*
-- **Estado:** ☐
+## Prueba 5 — Buscar animal inexistente
 
-> *Autora: Melva P.Suarez*
+- **Procedimiento:** Opción 3 con ID 99 y opción 4 con el nombre «Zeus».
+- **Resultado esperado:** Mensaje informativo
+- **Qué debe verse en la captura:** Mensajes «No se encontró ningún animal con ID 99» y «No se encontraron animales con el nombre "Zeus"».
+
+![Captura 5](capturas/captura_05.png)
+
+[Ver Captura 5](capturas/captura_05.png)
+
+## Prueba 6 — Pato vuela con energía 100
+
+- **Procedimiento:** Registrar Pato con energía 100; opción 10 → 1 (Volar) → ID 1; opción 3 con ID 1.
+- **Resultado esperado:** Energía final 85
+- **Qué debe verse en la captura:** El Pato vuela y su energía pasa de 100 a 85.
+
+![Captura 6](capturas/captura_06.png)
+
+[Ver Captura 6](capturas/captura_06.png)
+
+## Prueba 7 — Elefante intenta volar
+
+- **Procedimiento:** Registrar Elefante «Dumbo» (ID 2); opción 10 → 1 (Volar) → ID 2.
+- **Resultado esperado:** Capacidad no soportada
+- **Qué debe verse en la captura:** Mensaje «Capacidad no soportada: Dumbo (Elefante) no puede volar.»
+
+![Captura 7](capturas/captura_07.png)
+
+[Ver Captura 7](capturas/captura_07.png)
+
+## Prueba 8 — Delfín nada con energía 5
+
+- **Procedimiento:** Registrar Delfín «Flipper» (ID 3) con energía 5; opción 10 → 2 (Nadar) → ID 3.
+- **Resultado esperado:** Energía insuficiente
+- **Qué debe verse en la captura:** Mensaje «Energía insuficiente: Flipper tiene 5 y la actividad necesita 10.»; la energía no cambia.
+
+![Captura 8](capturas/captura_08.png)
+
+[Ver Captura 8](capturas/captura_08.png)
+
+## Prueba 9 — Alimentar sin parámetros con energía 90
+
+- **Procedimiento:** Registrar Pato con energía 90; opción 11 → ID 1 → modo 1 (sin cantidad); opción 3.
+- **Resultado esperado:** Energía final 100
+- **Qué debe verse en la captura:** La energía pasa de 90 a 100 (límite máximo) y las alimentaciones suben a 1.
+
+![Captura 9](capturas/captura_09.png)
+
+[Ver Captura 9](capturas/captura_09.png)
+
+## Prueba 10 — Descansar 30 min con energía 80
+
+- **Procedimiento:** Registrar Pato con energía 80; opción 12 → ID 1 → modo 2 (30 minutos); opción 3.
+- **Resultado esperado:** Energía final 100
+- **Qué debe verse en la captura:** La energía pasa de 80 a 100 (límite máximo).
+
+![Captura 10](capturas/captura_10.png)
+
+[Ver Captura 10](capturas/captura_10.png)
+
+## Prueba 11 — Duplicar animal
+
+- **Procedimiento:** Registrar Pato; opción 13 con ID 1; opción 2.
+- **Resultado esperado:** Objeto independiente
+- **Qué debe verse en la captura:** La copia es un Pato con los mismos datos y nuevo ID (2); el original conserva el ID 1.
+
+![Captura 11](capturas/captura_11.png)
+
+[Ver Captura 11](capturas/captura_11.png)
+
+## Prueba 12 — Modificar copia
+
+- **Procedimiento:** Registrar Pato «Donald»; duplicarlo (ID 2); opción 5 sobre ID 2: nombre «Daisy» y energía 10; opción 2.
+- **Resultado esperado:** Original sin cambios
+- **Qué debe verse en la captura:** Se cambia la copia (nombre «Daisy», energía 10); el original sigue como «Donald» con energía 100.
+
+![Captura 12](capturas/captura_12.png)
+
+[Ver Captura 12](capturas/captura_12.png)
+
+## Prueba 13 — Eliminar animal
+
+- **Procedimiento:** Registrar Pato (ID 1) y Ganso (ID 2); ver voladores y nadadores; opción 6 con ID 1; ver voladores, nadadores y el listado.
+- **Resultado esperado:** Colecciones actualizadas
+- **Qué debe verse en la captura:** Tras eliminar el ID 1, Voladores y Nadadores pasan de 2 a 1 y el animal ya no aparece en el listado.
+
+![Captura 13](capturas/captura_13.png)
+
+[Ver Captura 13](capturas/captura_13.png)
+
+## Prueba 14 — Clasificar varias capacidades
+
+- **Procedimiento:** Registrar Pato, Jaguar, Murciélago y Tortuga terrestre; opción 14; opción 9 revisando las seis capacidades.
+- **Resultado esperado:** Listas correspondientes
+- **Qué debe verse en la captura:** El Pato (3) y el Jaguar (4) aparecen con varias capacidades; las listas muestran voladores 2, nadadores 2, caminantes 3, trepadores 1, corredores 1, buceadores 0.
+
+![Captura 14](capturas/captura_14.png)
+
+[Ver Captura 14](capturas/captura_14.png)
+
+## Prueba 15 — Estadísticas sin animales
+
+- **Procedimiento:** Opción 15 con el parque vacío.
+- **Resultado esperado:** Sin errores
+- **Qué debe verse en la captura:** Muestra «Total de animales: 0» y un aviso; no lanza excepciones.
+
+![Captura 15](capturas/captura_15.png)
+
+[Ver Captura 15](capturas/captura_15.png)
+
+## Prueba 16 — Opción inválida
+
+- **Procedimiento:** Ingresar «99», «abc» y «20» en el menú principal.
+- **Resultado esperado:** Mensaje y retorno al menú
+- **Qué debe verse en la captura:** Con «99», «abc» y «20» responde «Opción inválida. Ingrese un número entre 0 y 15.» y vuelve al menú.
+
+![Captura 16](capturas/captura_16.png)
+
+[Ver Captura 16](capturas/captura_16.png)
