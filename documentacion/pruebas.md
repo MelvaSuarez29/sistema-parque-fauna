@@ -5,22 +5,22 @@ Cada prueba cuenta con el caso, el resultado esperado y un espacio para colocar 
 
 | N.º | Caso | Resultado esperado | Resultado obtenido | Estado |
 |:---:|---|---|---|:---:|
-| 1 | Registrar animal válido | Registro exitoso | *[Captura 1](<../screenshots/1-Registrar animal valido.jpg>)* | [x] |
-| 2 | ID existente | Rechazado | *[Captura 2](<../screenshots/2-ID existente.jpg>)* | [x] |
-| 3 | Edad negativa | Rechazada | *[Captura 3](<../screenshots/3-Edad negativa.jpg>)* | [x] |
-| 4 | Peso negativo | Rechazado | *[Captura 4](<../screenshots/4-Peso negativo.jpg>)* | [x] |
-| 5 | Buscar animal inexistente | Mensaje informativo | *[Captura 5](<../screenshots/5-Buscar animal inexistente.jpg>)* | [x] |
-| 6 | Pato vuela con energía 100 | Energía final 85 | *[Captura 6](<../screenshots/6-Pato vuela con energia 100 (Baja a 85).jpg>)* | [x] |
-| 7 | Elefante intenta volar | Capacidad no soportada | *[Captura 7](<../screenshots/7- Elefante intenta volar.jpg>)* | [x] |
-| 8 | Delfín nada con energía 5 | Energía insuficiente | *[Captura 8](<../screenshots/8-Delfin nada con energia 5.jpg>)* | [x] |
-| 9 | Alimentar sin parámetros con energía 90 | Energía final 100 | *[Captura 9](<../screenshots/9-Alimentar sin parametros con energia 90.jpg>)* | [x] |
-| 10 | Descansar 30 min con energía 80 | Energía final 100 | *[Captura 10](<../screenshots/10-Descansar 30 min con energia 80.jpg>)* | [x] |
-| 11 | Duplicar animal | Objeto independiente | *[Captura 11](<../screenshots/11-Duplicar animal.jpg>)* | [x] |
-| 12 | Modificar copia | Original sin cambios | *[Captura 12](<../screenshots/12- Modificar copia, original sin cambios.jpg>)* | [x] |
-| 13 | Eliminar animal | Colecciones actualizadas | *[Captura 13](<../screenshots/13-Eliminar animal, colecciones actualizadas.jpg>)* | [x] |
-| 14 | Clasificar varias capacidades | Listas correspondientes | *[Captura 14](<../screenshots/14-Clasificar varias capacidades.jpg>)* | [x] |
-| 15 | Estadísticas sin animales y con animales registrados | Sin errores | *[Captura 15](<../screenshots/15- Estadisticas.jpg>)* | [x] |
-| 16 | Opción inválida | Mensaje y retorno al menú | *[Captura 16](<../screenshots/16-Opcion invalida.jpg>)* | [x] |
+| 1 | Registrar animal válido | Registro exitoso | *[Captura 1](../screenshots/1-Registrar_animal_valido.jpg)* | [x] |
+| 2 | ID existente | Rechazado | *[Captura 2](../screenshots/2-ID_existente.jpg)* | [x] |
+| 3 | Edad negativa | Rechazada | *[Captura 3](../screenshots/3-Edad_negativa.jpg)* | [x] |
+| 4 | Peso negativo | Rechazado | *[Captura 4](../screenshots/4-Peso_negativo.jpg)* | [x] |
+| 5 | Buscar animal inexistente | Mensaje informativo | *[Captura 5](../screenshots/5-Buscar_animal_inexistente.jpg)* | [x] |
+| 6 | Pato vuela con energía 100 | Energía final 85 | *[Captura 6](../screenshots/6-Pato_vuela_con_energia_100.jpg)* | [x] |
+| 7 | Elefante intenta volar | Capacidad no soportada | *[Captura 7](../screenshots/7-Elefante_intenta_volar.jpg)* | [x] |
+| 8 | Delfín nada con energía 5 | Energía insuficiente | *[Captura 8](../screenshots/8-Delfin_nada_con_energia_5.jpg)* | [x] |
+| 9 | Alimentar sin parámetros con energía 90 | Energía final 100 | *[Captura 9](../screenshots/9-Alimentar_sin_parametros_con_energia90.jpg)* | [x] |
+| 10 | Descansar 30 min con energía 80 | Energía final 100 | *[Captura 10](../screenshots/10-Descansar_30min_con_energia80.jpg)* | [x] |
+| 11 | Duplicar animal | Objeto independiente | *[Captura 11](../screenshots/11-Duplicar_animal.jpg)* | [x] |
+| 12 | Modificar copia | Original sin cambios | *[Captura 12](../screenshots/12-Modificar_copia_original_sin_cambios.jpg)* | [x] |
+| 13 | Eliminar animal | Colecciones actualizadas | *[Captura 13](../screenshots/13-Eliminar_animal_colecciones_actualizadas.jpg)* | [x] |
+| 14 | Clasificar varias capacidades | Listas correspondientes | *[Captura 14](../screenshots/14-Clasificar_varias_capacidades.jpg)* | [x] |
+| 15 | Estadísticas sin animales y con animales registrados | Sin errores | *[Captura 15](../screenshots/15-Estadisticas.jpg)* | [x] |
+| 16 | Opción inválida | Mensaje y retorno al menú | *[Captura 16](../screenshots/16-Opcion_invalida.jpg)* | [x] |
 
 > Las capturas se encuentran en la carpeta `screenshots/` en la raíz del proyecto (una imagen `.jpg` por cada prueba, numerada del 1 al 16).
 
@@ -32,9 +32,9 @@ Cada prueba cuenta con el caso, el resultado esperado y un espacio para colocar 
 - **Resultado esperado:** Registro exitoso
 - **Qué debe verse en la captura:** Mensaje «Animal registrado correctamente» (ID 1, Pato «Donald»).
 
-![Captura 1](<../screenshots/1-Registrar animal valido.jpg>)
+![Captura 1](../screenshots/1-Registrar_animal_valido.jpg)
 
-[Ver Captura 1](<../screenshots/1-Registrar animal valido.jpg>)
+[Ver Captura 1](../screenshots/1-Registrar_animal_valido.jpg)
 
 ## Prueba 2 — ID existente
 
@@ -42,9 +42,9 @@ Cada prueba cuenta con el caso, el resultado esperado y un espacio para colocar 
 - **Resultado esperado:** Rechazado
 - **Qué debe verse en la captura:** Mensaje «Registro rechazado: ya existe un animal con ID 1»; el parque conserva un solo animal.
 
-![Captura 2](<../screenshots/2-ID existente.jpg>)
+![Captura 2](../screenshots/2-ID_existente.jpg)
 
-[Ver Captura 2](<../screenshots/2-ID existente.jpg>)
+[Ver Captura 2](../screenshots/2-ID_existente.jpg)
 
 ## Prueba 3 — Edad negativa
 
@@ -52,9 +52,9 @@ Cada prueba cuenta con el caso, el resultado esperado y un espacio para colocar 
 - **Resultado esperado:** Rechazada
 - **Qué debe verse en la captura:** Mensaje «Registro rechazado: La edad no puede ser negativa.»; no se registra nada.
 
-![Captura 3](<../screenshots/3-Edad negativa.jpg>)
+![Captura 3](../screenshots/3-Edad_negativa.jpg)
 
-[Ver Captura 3](<../screenshots/3-Edad negativa.jpg>)
+[Ver Captura 3](../screenshots/3-Edad_negativa.jpg)
 
 ## Prueba 4 — Peso negativo
 
@@ -62,9 +62,9 @@ Cada prueba cuenta con el caso, el resultado esperado y un espacio para colocar 
 - **Resultado esperado:** Rechazado
 - **Qué debe verse en la captura:** Mensaje «Registro rechazado: El peso debe ser mayor que cero.»; no se registra nada.
 
-![Captura 4](<../screenshots/4-Peso negativo.jpg>)
+![Captura 4](../screenshots/4-Peso_negativo.jpg)
 
-[Ver Captura 4](<../screenshots/4-Peso negativo.jpg>)
+[Ver Captura 4](../screenshots/4-Peso_negativo.jpg)
 
 ## Prueba 5 — Buscar animal inexistente
 
@@ -72,9 +72,9 @@ Cada prueba cuenta con el caso, el resultado esperado y un espacio para colocar 
 - **Resultado esperado:** Mensaje informativo
 - **Qué debe verse en la captura:** Mensajes «No se encontró ningún animal con ID 99» y «No se encontraron animales con el nombre "Zeus"».
 
-![Captura 5](<../screenshots/5-Buscar animal inexistente.jpg>)
+![Captura 5](../screenshots/5-Buscar_animal_inexistente.jpg)
 
-[Ver Captura 5](<../screenshots/5-Buscar animal inexistente.jpg>)
+[Ver Captura 5](../screenshots/5-Buscar_animal_inexistente.jpg)
 
 ## Prueba 6 — Pato vuela con energía 100
 
@@ -82,9 +82,9 @@ Cada prueba cuenta con el caso, el resultado esperado y un espacio para colocar 
 - **Resultado esperado:** Energía final 85
 - **Qué debe verse en la captura:** El Pato vuela y su energía pasa de 100 a 85.
 
-![Captura 6](<../screenshots/6-Pato vuela con energia 100 (Baja a 85).jpg>)
+![Captura 6](../screenshots/6-Pato_vuela_con_energia_100.jpg)
 
-[Ver Captura 6](<../screenshots/6-Pato vuela con energia 100 (Baja a 85).jpg>)
+[Ver Captura 6](../screenshots/6-Pato_vuela_con_energia_100.jpg)
 
 ## Prueba 7 — Elefante intenta volar
 
@@ -92,9 +92,9 @@ Cada prueba cuenta con el caso, el resultado esperado y un espacio para colocar 
 - **Resultado esperado:** Capacidad no soportada
 - **Qué debe verse en la captura:** Mensaje «Capacidad no soportada: Dumbo (Elefante) no puede volar.»
 
-![Captura 7](<../screenshots/7- Elefante intenta volar.jpg>)
+![Captura 7](../screenshots/7-Elefante_intenta_volar.jpg)
 
-[Ver Captura 7](<../screenshots/7- Elefante intenta volar.jpg>)
+[Ver Captura 7](../screenshots/7-Elefante_intenta_volar.jpg)
 
 ## Prueba 8 — Delfín nada con energía 5
 
@@ -102,9 +102,9 @@ Cada prueba cuenta con el caso, el resultado esperado y un espacio para colocar 
 - **Resultado esperado:** Energía insuficiente
 - **Qué debe verse en la captura:** Mensaje «Energía insuficiente: Flipper tiene 5 y la actividad necesita 10.»; la energía no cambia.
 
-![Captura 8](<../screenshots/8-Delfin nada con energia 5.jpg>)
+![Captura 8](../screenshots/8-Delfin_nada_con_energia_5.jpg)
 
-[Ver Captura 8](<../screenshots/8-Delfin nada con energia 5.jpg>)
+[Ver Captura 8](../screenshots/8-Delfin_nada_con_energia_5.jpg)
 
 ## Prueba 9 — Alimentar sin parámetros con energía 90
 
@@ -112,9 +112,9 @@ Cada prueba cuenta con el caso, el resultado esperado y un espacio para colocar 
 - **Resultado esperado:** Energía final 100
 - **Qué debe verse en la captura:** La energía pasa de 90 a 100 (límite máximo) y las alimentaciones suben a 1.
 
-![Captura 9](<../screenshots/9-Alimentar sin parametros con energia 90.jpg>)
+![Captura 9](../screenshots/9-Alimentar_sin_parametros_con_energia90.jpg)
 
-[Ver Captura 9](<../screenshots/9-Alimentar sin parametros con energia 90.jpg>)
+[Ver Captura 9](../screenshots/9-Alimentar_sin_parametros_con_energia90.jpg)
 
 ## Prueba 10 — Descansar 30 min con energía 80
 
@@ -122,9 +122,9 @@ Cada prueba cuenta con el caso, el resultado esperado y un espacio para colocar 
 - **Resultado esperado:** Energía final 100
 - **Qué debe verse en la captura:** La energía pasa de 80 a 100 (límite máximo).
 
-![Captura 10](<../screenshots/10-Descansar 30 min con energia 80.jpg>)
+![Captura 10](../screenshots/10-Descansar_30min_con_energia80.jpg)
 
-[Ver Captura 10](<../screenshots/10-Descansar 30 min con energia 80.jpg>)
+[Ver Captura 10](../screenshots/10-Descansar_30min_con_energia80.jpg)
 
 ## Prueba 11 — Duplicar animal
 
@@ -132,9 +132,9 @@ Cada prueba cuenta con el caso, el resultado esperado y un espacio para colocar 
 - **Resultado esperado:** Objeto independiente
 - **Qué debe verse en la captura:** La copia es un Pato con los mismos datos y nuevo ID (2); el original conserva el ID 1.
 
-![Captura 11](<../screenshots/11-Duplicar animal.jpg>)
+![Captura 11](../screenshots/11-Duplicar_animal.jpg)
 
-[Ver Captura 11](<../screenshots/11-Duplicar animal.jpg>)
+[Ver Captura 11](../screenshots/11-Duplicar_animal.jpg)
 
 ## Prueba 12 — Modificar copia
 
@@ -142,9 +142,9 @@ Cada prueba cuenta con el caso, el resultado esperado y un espacio para colocar 
 - **Resultado esperado:** Original sin cambios
 - **Qué debe verse en la captura:** Se cambia la copia (nombre «Daisy», energía 10); el original sigue como «Donald» con energía 100.
 
-![Captura 12](<../screenshots/12- Modificar copia, original sin cambios.jpg>)
+![Captura 12](../screenshots/12-Modificar_copia_original_sin_cambios.jpg)
 
-[Ver Captura 12](<../screenshots/12- Modificar copia, original sin cambios.jpg>)
+[Ver Captura 12](../screenshots/12-Modificar_copia_original_sin_cambios.jpg)
 
 ## Prueba 13 — Eliminar animal
 
@@ -152,9 +152,9 @@ Cada prueba cuenta con el caso, el resultado esperado y un espacio para colocar 
 - **Resultado esperado:** Colecciones actualizadas
 - **Qué debe verse en la captura:** Tras eliminar el ID 1, Voladores y Nadadores pasan de 2 a 1 y el animal ya no aparece en el listado.
 
-![Captura 13](<../screenshots/13-Eliminar animal, colecciones actualizadas.jpg>)
+![Captura 13](../screenshots/13-Eliminar_animal_colecciones_actualizadas.jpg)
 
-[Ver Captura 13](<../screenshots/13-Eliminar animal, colecciones actualizadas.jpg>)
+[Ver Captura 13](../screenshots/13-Eliminar_animal_colecciones_actualizadas.jpg)
 
 ## Prueba 14 — Clasificar varias capacidades
 
@@ -162,9 +162,9 @@ Cada prueba cuenta con el caso, el resultado esperado y un espacio para colocar 
 - **Resultado esperado:** Listas correspondientes
 - **Qué debe verse en la captura:** El Pato (3) y el Jaguar (4) aparecen con varias capacidades; las listas muestran voladores 2, nadadores 2, caminantes 3, trepadores 1, corredores 1, buceadores 0.
 
-![Captura 14](<../screenshots/14-Clasificar varias capacidades.jpg>)
+![Captura 14](../screenshots/14-Clasificar_varias_capacidades.jpg)
 
-[Ver Captura 14](<../screenshots/14-Clasificar varias capacidades.jpg>)
+[Ver Captura 14](../screenshots/14-Clasificar_varias_capacidades.jpg)
 
 ## Prueba 15 — Estadísticas sin animales
 
@@ -172,9 +172,9 @@ Cada prueba cuenta con el caso, el resultado esperado y un espacio para colocar 
 - **Resultado esperado:** Sin errores
 - **Qué debe verse en la captura:** Muestra «Total de animales: 0» y un aviso; no lanza excepciones.
 
-![Captura 15](<../screenshots/15- Estadisticas.jpg>)
+![Captura 15](../screenshots/15-Estadisticas.jpg)
 
-[Ver Captura 15](<../screenshots/15- Estadisticas.jpg>)
+[Ver Captura 15](../screenshots/15-Estadisticas.jpg)
 
 ## Prueba 16 — Opción inválida
 
@@ -182,6 +182,6 @@ Cada prueba cuenta con el caso, el resultado esperado y un espacio para colocar 
 - **Resultado esperado:** Mensaje y retorno al menú
 - **Qué debe verse en la captura:** Con «99», «abc» y «20» responde «Opción inválida. Ingrese un número entre 0 y 15.» y vuelve al menú.
 
-![Captura 16](<../screenshots/16-Opcion invalida.jpg>)
+![Captura 16](../screenshots/16-Opcion_invalida.jpg)
 
-[Ver Captura 16](<../screenshots/16-Opcion invalida.jpg>)
+[Ver Captura 16](../screenshots/16-Opcion_invalida.jpg)
