@@ -97,22 +97,49 @@ public class Main {
     private static void registrarAnimal() {
         int tipo = seleccionarTipoAnimal();
         if (tipo == 0) return;
+
         try {
             int id = leerInt("ID: ");
             if (pFauna.existeId(id)) {
                 System.out.println("ID existente. Registro rechazado.");
                 return;
             }
+
             String nom = leerString("Nombre: ");
+            if (nom.isEmpty()) {
+                System.out.println("Registro rechazado: El nombre no puede estar vacío.");
+                return;
+            }
+
             int edad = leerInt("Edad: ");
+            if (edad < 0) {
+                System.out.println("Registro rechazado: La edad no puede ser negativa.");
+                return;
+            }
+
             double peso = leerDouble("Peso: ");
+            if (peso <= 0) {
+                System.out.println("Registro rechazado: El peso debe ser mayor que cero.");
+                return;
+            }
+
             int ener = leerInt("Energía (0-100): ");
+            if (ener < 0 || ener > 100) {
+                System.out.println("Registro rechazado: La energía debe estar entre 0 y 100.");
+                return;
+            }
+
             String hab = leerString("Hábitat: ");
+            if (hab.isEmpty()) {
+                System.out.println("Registro rechazado: El hábitat no puede estar vacío.");
+                return;
+            }
 
             Animal a = crearAnimal(tipo, id, nom, edad, peso, ener, hab);
             if (a != null) pFauna.registrar(a);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Registro rechazado: " + e.getMessage());
+
+        } catch (Exception e) {
+            System.out.println("Error inesperado: " + e.getMessage());
         }
     }
 

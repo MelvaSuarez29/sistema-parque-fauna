@@ -24,10 +24,6 @@
 10. [Menú interactivo](#10-menú-interactivo)
 11. [Pruebas de funcionamiento](#11-pruebas-de-funcionamiento)
 12. [Preguntas de análisis](#12-preguntas-de-análisis)
-13. [Aportes de cada integrante](#13-aportes-de-cada-integrante)
-14. [Conclusiones](#14-conclusiones)
-
----
 
 ## 1. Descripción
 
@@ -805,7 +801,6 @@ abrir el proyecto, ubicar `src/app/Main.java` y ejecutar con ▶ _Run 'Main.main
 El detalle completo (entradas, salidas y evidencias) está en:
 [`documentacion/pruebas.md`](documentacion/pruebas.md).
 
----
 
 ## 12. Preguntas de análisis
 
@@ -832,7 +827,6 @@ Porque convertir un objeto a un tipo que no es lanza `ClassCastException`. Con `
 
 **8. ¿Cómo incorporar una nueva especie sin modificar las clases existentes?**
 Se crea una clase nueva que extienda la abstracta que corresponda (por ejemplo `Ave`), implemente las interfaces de sus capacidades y sobrescriba `emitirSonido()`, `obtenerTipoAnimal()` y `copia()`. `ParqueFauna` no cambia, porque trabaja con `Animal` y con las interfaces, y clasifica a la nueva especie automáticamente con `instanceof`. Solo si se quiere registrar desde el teclado habría que añadir una opción en la lista de especies del menú de `Main`.
-
 
 > ***Autora:** Melva Suarez*  
 > ***Link del repositorio:** [Parque Fauna](https://github.com/MelvaSuarez29/sistema-parque-fauna.git)*  
